@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.0 on win32)" generated="2025-12-26T12:23:49.367477" rpa="false" schemaversion="5">
+<suite id="s1" name="Login Test" source="C:\Users\Aniket Chand\PycharmProjects\PythonProject\sample-apps\tests\login_test.robot">
+<test id="s1-t1" name="Invalid Login" line="11">
+<kw name="Open App" owner="login_page">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${REMOTE_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>appPackage=${APP_PACKAGE}</arg>
+<arg>appActivity=${APP_ACTIVITY}</arg>
+<arg>automationName=Uiautomator2</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2025-12-26T12:23:49.731298" elapsed="7.904015"/>
+</kw>
+<status status="PASS" start="2025-12-26T12:23:49.730476" elapsed="7.905125"/>
+</kw>
+<kw name="Input Username" owner="login_page">
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<arg>accessibility_id=test-Username</arg>
+<arg>10s</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-12-26T12:23:57.636970" elapsed="2.120695"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2025-12-26T12:23:59.759726" level="INFO">Typing text 'john' into text field 'accessibility_id=test-Username'</msg>
+<arg>accessibility_id=test-Username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-26T12:23:59.757877" elapsed="0.132727"/>
+</kw>
+<arg>${username}</arg>
+<status status="PASS" start="2025-12-26T12:23:57.636233" elapsed="2.254782"/>
+</kw>
+<kw name="Input Password" owner="login_page">
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2025-12-26T12:23:59.899605" level="INFO">Typing text 'invalid' into text field 'accessibility_id=test-Password'</msg>
+<arg>accessibility_id=test-Password</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-26T12:23:59.897762" elapsed="1.589489"/>
+</kw>
+<arg>${password}</arg>
+<status status="PASS" start="2025-12-26T12:23:59.897196" elapsed="1.590188"/>
+</kw>
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2025-12-26T12:24:01.487705" elapsed="0.573920"/>
+</kw>
+<kw name="Click Login Button" owner="login_page">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-12-26T12:24:02.063754" level="INFO">Clicking element 'accessibility_id=test-LOGIN'.</msg>
+<arg>accessibility_id=test-LOGIN</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-26T12:24:02.062384" elapsed="0.168708"/>
+</kw>
+<status status="PASS" start="2025-12-26T12:24:02.062043" elapsed="0.169301"/>
+</kw>
+<kw name="Validation" owner="login_page">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>accessibility_id=test-Error message</arg>
+<arg>10s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-26T12:24:02.232343" elapsed="0.648433"/>
+</kw>
+<kw name="Element Should Contain Text" owner="AppiumLibrary">
+<msg time="2025-12-26T12:24:02.882922" level="INFO">Verifying element 'xpath=//android.widget.TextView[@text="Username and password do not match any user in this service."]' contains text 'Username and password do not match any user in this service.'.</msg>
+<msg time="2025-12-26T12:24:03.835380" level="INFO">xpath criteria: //android.widget.TextView[@text="Username and password do not match any user in this service."]</msg>
+<arg>${text_path}</arg>
+<arg>${error_message}</arg>
+<doc>Verifies the element identified by ``locator`` contains the text ``expected``.</doc>
+<status status="PASS" start="2025-12-26T12:24:02.880994" elapsed="0.954503"/>
+</kw>
+<arg>${error_msg}</arg>
+<status status="PASS" start="2025-12-26T12:24:02.231885" elapsed="1.603788"/>
+</kw>
+<status status="PASS" start="2025-12-26T12:23:49.729634" elapsed="14.106387"/>
+</test>
+<status status="PASS" start="2025-12-26T12:23:49.370087" elapsed="14.466954"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login Test" id="s1" pass="1" fail="0" skip="0">Login Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
